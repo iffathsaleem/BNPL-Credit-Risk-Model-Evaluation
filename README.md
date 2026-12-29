@@ -1,20 +1,33 @@
 # Evaluating credit default prediction models
 
-This final-year research project compares how well credit models identify repayment difficulty, how clearly they explain predictions, how closely predicted probabilities match observed outcomes and how stable the results are. The findings will guide the design of a dataset for buy now, pay later (BNPL) services in Sri Lanka.
+Which information is worth collecting to assess repayment risk in Sri Lankan buy now, pay later (BNPL) services? This final-year research project compares credit models and feature sets, then uses evidence from four existing datasets and a proposed Sri Lankan survey to design a local BNPL dataset.
 
-**Status** — Research design and exploratory analysis. The [Home Credit notebook](EDA/Home_Credit.ipynb) is an initial scaffold. The comparisons and survey below are planned.
+**Project status** — Research design and exploratory analysis. The [Home Credit notebook](EDA/Home_Credit.ipynb) is an initial scaffold. The model comparisons, survey and interactive dashboard are planned.
 
 ## Research question
 
-How do Logistic Regression, Random Forest and XGBoost compare across predictive performance, explainability, calibration and robustness? Which attributes should a Sri Lankan BNPL provider collect to evaluate repayment risk locally?
+How do credit-risk models and feature sets compare in predicting repayment difficulty, and which attributes should a Sri Lankan BNPL provider collect to evaluate that risk locally?
 
-## Model evaluation
+## Four datasets and a Sri Lankan survey
 
-Home Credit is the primary dataset. Its `TARGET` records payment difficulty as defined by the source. Each model will use the same applicant splits across three feature sets.
+Each dataset answers a different question. The analyses use separate populations. Their findings guide the survey and the choice of fields for the proposed dataset.
+
+| Dataset | What the project investigates |
+| --- | --- |
+| **Home Credit** | Which application and repayment history features predict payment difficulty? Does recent repayment behaviour add information beyond earlier history? |
+| **FraudNLP** | Which transaction and session patterns distinguish confirmed fraud from ordinary banking activity? Which behavioural indicators could be useful to collect for BNPL research? |
+| **Olist** | How do purchase value, frequency and instalment choices vary across merchants and product categories? How stable are customer segments based on recency, frequency and monetary value? |
+| **Indonesian E-Paylater survey** | How are promotions, social influence, self-control and impulsive buying associated with BNPL use? Which questions could help investigate these relationships in Sri Lanka? |
+
+After ethics approval, the **Sri Lankan survey** will pilot questions with consenting adults about BNPL use, purchases, experiences and reported repayment difficulties. Where the sample and measurements support it, the analysis will examine associations with reported difficulties. The survey will help assess local relevance and practicality. Evaluating local prediction accuracy requires verified repayment records.
+
+## Credit model evaluation
+
+Home Credit provides the primary evidence for comparing Logistic Regression, Random Forest and XGBoost. Its `TARGET` represents payment difficulty as defined by the source. Each model will use the same applicant splits across three feature sets.
 
 - **Application only** — Affordability, debt and other information available at application.
 - **Application and history** — Previous accounts, credit utilisation, late payments, payment completeness and changes between earlier and recent repayment behaviour.
-- **Selected features** — A smaller set chosen within the development folds to test how much predictive information it retains.
+- **Selected features** — A subset chosen within development folds to assess how much predictive information it retains.
 
 | Dimension | Planned assessment |
 | --- | --- |
@@ -25,21 +38,22 @@ Home Credit is the primary dataset. Its `TARGET` records payment difficulty as d
 
 Preprocessing, feature selection, resampling, tuning and calibration will use development folds only. The final evaluation will use an untouched test set with separate applicants. Features will use information available before the lending decision.
 
-## Sri Lankan BNPL data requirements
+## Interactive dashboard
 
-The project lacks linked Sri Lankan records covering credit, purchases and verified repayments for the same customers. Each supporting source will be analysed separately.
+The planned Streamlit dashboard will connect two views.
 
-| Source | Role |
-| --- | --- |
-| FraudNLP | Identify behavioural indicators that may inform future data collection. Fraud events and repayment outcomes have distinct labels. |
-| Olist | Explore spending, merchant and instalment patterns. Check the stability of customer segments based on recency, frequency and monetary value. |
-| Indonesian E-Paylater survey | Examine associations with BNPL use and inform questionnaire design. |
-| Proposed Sri Lankan survey | Pilot questions about usage, experiences and reported payment difficulties with consenting adults after ethics approval. |
+### Attribute selection and dataset design
 
-The survey will help assess local relevance. Measuring predictive accuracy in Sri Lanka requires verified local repayment outcomes.
+Compare model results across feature sets and explore the evidence behind each candidate field. The attribute dictionary will show how each field is defined, which datasets and survey findings support it, when it becomes available and how practical it is to collect. The proposed schema will link customers, merchants, orders, credit exposure and repayments, with distinct outcomes for fraud and payment difficulty.
+
+### Customer-level demonstration
+
+Select a held-out Home Credit applicant, model and feature set. Explore the estimated probability of payment difficulty and use SHAP explanations to see which attributes raised or lowered the estimate. Compare the same applicant with and without repayment history, then check whether the difference holds across the test population.
+
+The demonstration uses Home Credit examples for research. The prototype will not make live lending decisions.
 
 ## Planned outputs
 
-- A reproducible model comparison with explanations, calibration plots and robustness findings.
-- An attribute dictionary and proposed schema linking customers, merchants, orders, exposure and repayment outcomes.
-- A survey pilot dataset, dashboard and research report.\n
+- Reproducible model comparisons, explanation and calibration plots, and robustness findings.
+- A Sri Lankan survey pilot dataset, attribute dictionary and proposed BNPL data schema.
+- An interactive Streamlit dashboard and research report.

@@ -6,6 +6,8 @@ Which information is worth collecting to assess repayment risk in Sri Lankan buy
 
 ## Exploratory data analysis
 
+**[Read the findings and view all 47 figures](EDA/README.md)** on GitHub. Each dataset has its own illustrated page and a downloadable PDF.
+
 Each notebook starts with the source files, units of observation, field meanings and observed values. The saved outputs include data checks, figures and interpretations. The four notebooks were run sequentially in Google Colab using the original source files in Google Drive.
 
 | Notebook | Main checks and comparisons |

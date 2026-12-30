@@ -2,7 +2,37 @@
 
 Which information is worth collecting to assess repayment risk in Sri Lankan buy now, pay later (BNPL) services? This final-year research project compares credit models and feature sets, then uses evidence from four existing datasets and a proposed Sri Lankan survey to design a local BNPL dataset.
 
-**Project status** — Research design and exploratory analysis. The [Home Credit notebook](EDA/Home_Credit.ipynb) is an initial scaffold. The model comparisons, survey and interactive dashboard are planned.
+**Project status** — The four exploratory analyses are complete. The model comparisons, Sri Lankan survey and interactive dashboard are planned.
+
+## Exploratory data analysis
+
+Each notebook starts with the source files, units of observation, field meanings and observed values. The saved outputs include data checks, figures and interpretations. The analyses were run locally using the original source files.
+
+| Notebook | Main checks and comparisons |
+| --- | --- |
+| [Home Credit](EDA/Home_Credit.ipynb) | Application and account links, sentinel values, repayment timing, history coverage and outcome rates within external score bands. |
+| [FraudNLP](EDA/FraudNLP.ipynb) | Session encodings, timing patterns, rare fraud counts and comparisons between transactions of similar value. |
+| [Olist](EDA/Olist.ipynb) | Order reconciliation, seller concentration, instalment choices at comparable prices and repeat purchases over fixed follow-up periods. |
+| [Indonesian E-Paylater](EDA/Indonesia_E_Paylater.ipynb) | Questionnaire coding, workbook reconciliation, scale reliability, bootstrap intervals and differences after accounting for income composition. |
+
+The [raw data directory](data/raw) contains the original Olist and Indonesian CSVs and a source manifest for each dataset. Home Credit and FraudNLP require separate source files. The manifests give the filenames, byte counts and SHA-256 checksums used for this study.
+
+### Running the notebooks in Colab
+
+Use one Colab runtime. The notebooks read their respective folders under `My Drive/FYP/Dataset`. The Indonesian survey also requires its codebook. Each notebook checks its inputs before analysis. Run the notebooks individually or use [the sequential runner](EDA/run_eda.py) from a single Colab session with the repository checked out.
+
+~~~python
+from pathlib import Path
+from datetime import datetime
+from google.colab import drive
+from EDA.run_eda import run_all
+
+drive.mount("/content/drive")
+project = Path("/content/drive/MyDrive/FYP")
+run_all("EDA", project / "Dataset", project / "EDA" / datetime.now().strftime("%Y%m%d-%H%M%S"))
+~~~
+
+The runner starts a fresh kernel for each notebook and waits for it to finish before starting the next. It stops on errors and saves executed copies in a separate folder.
 
 ## Research question
 

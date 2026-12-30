@@ -6,7 +6,7 @@ Which information is worth collecting to assess repayment risk in Sri Lankan buy
 
 ## Exploratory data analysis
 
-Each notebook starts with the source files, units of observation, field meanings and observed values. The saved outputs include data checks, figures and interpretations. The analyses were run locally using the original source files.
+Each notebook starts with the source files, units of observation, field meanings and observed values. The saved outputs include data checks, figures and interpretations. The four notebooks were run sequentially in Google Colab using the original source files in Google Drive.
 
 | Notebook | Main checks and comparisons |
 | --- | --- |
